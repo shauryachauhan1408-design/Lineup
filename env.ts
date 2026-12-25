@@ -4,9 +4,14 @@ import { z } from "zod/v4";
 export const env = createEnv({
   server: {
     NEON_AUTH_BASE_URL: z.url(),
-    NEON_AUTH_COOKIE_SECRET: z.string().min(32),
+    NEON_AUTH_COOKIE_SECRET: z.string().min(44),
     DATABASE_URL: z.url(),
     DATABASE_URL_UNPOOLED: z.url(),
+    AWS_ENDPOINT_URL_S3: z.url(),
+    AWS_ACCESS_KEY_ID: z.string(),
+    AWS_SECRET_ACCESS_KEY: z.string(),
+    AWS_REGION: z.string(),
+    S3_BUCKET: z.string(),
   },
   experimental__runtimeEnv: {},
 });
