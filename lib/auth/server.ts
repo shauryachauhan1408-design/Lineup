@@ -1,5 +1,5 @@
 import { createNeonAuth } from "@neon/auth/next/server";
-import { env } from "@/app/env";
+import { env } from "@/env";
 
 let auth: ReturnType<typeof createNeonAuth> | null = null;
 
