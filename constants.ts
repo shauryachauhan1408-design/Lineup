@@ -9,3 +9,4 @@ export const BUSINESS_CATEGORIES = [
   "events-hospitality-and-attractions",
   "others",
 ] as const;
+export const PAGE_SIZE = 12 as const;
