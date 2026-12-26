@@ -1,12 +1,12 @@
 export const BUSINESS_CATEGORIES = [
-  "healthcare-and-clinics",
-  "salons-barbershops-and-personal-care",
-  "restaurants-cafes-and-cloud-kitchens",
-  "repair-and-service-centers",
-  "retail-and-click-and-collect-counters",
-  "education-and-campus-offices",
-  "banks-government-and-public-service-desks",
-  "events-hospitality-and-attractions",
-  "others",
+  "Healthcare and Clinics",
+  "Salons, Barbershops and Personal Care",
+  "Restaurants, Cafes and Cloud Kitchens",
+  "Repair and Service Centers",
+  "Retail and Click and Collect Counters",
+  "Education and Campus Offices",
+  "Banks, Government and Public Service Desks",
+  "Events, Hospitality and Attractions",
+  "Others",
 ] as const;
 export const PAGE_SIZE = 12 as const;

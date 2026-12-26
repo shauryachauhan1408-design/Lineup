@@ -6,7 +6,7 @@ import { createSlug } from "@/lib/slug";
 import { onboardBusinessInput } from "./zod";
 
 export const onboardBusiness = async (
-  _prevState: { error?: string },
+  _prevState: { error: string | null },
   formData: FormData,
 ) => {
   try {
@@ -14,7 +14,6 @@ export const onboardBusiness = async (
     if (!session?.user) {
       return { error: "Unauthorised" };
     }
-
     const input = onboardBusinessInput.parse({
       name: formData.get("name") as string,
       description: formData.get("description") as string,
@@ -30,6 +29,7 @@ export const onboardBusiness = async (
         ownerId: session.user.id,
       },
     });
+    return { error: null };
   } catch (error) {
     console.error("Error at onboardBusiness", error);
     return { error: "Internal Server Error" };
