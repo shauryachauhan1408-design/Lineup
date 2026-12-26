@@ -251,6 +251,9 @@ importers:
       tw-animate-css:
         specifier: ^1.5.0
         version: 1.5.0
+      url-slug:
+        specifier: ^5.2.0
+        version: 5.2.0
       uuidv7:
         specifier: ^1.2.1
         version: 1.2.1
@@ -2910,6 +2913,10 @@ packages:
     peerDependencies:
       browserslist: '>= 4.21.0'
 
+  url-slug@5.2.0:
+    resolution: {integrity: sha512-1UXiyl5RBSXcz+QfFzULUNv+mjJRAaOg77x8sAmStdnLT5ylxyd4naoNhBj0RrMIEh/XsLXBbYOLZysfeyiXEA==}
+    engines: {node: '>=14.0.0'}
+
   use-sync-external-store@1.7.0:
     resolution: {integrity: sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==}
     peerDependencies:
@@ -5284,6 +5291,8 @@ snapshots:
       browserslist: 4.30.0
       escalade: 3.2.0
       picocolors: 1.1.1
+
+  url-slug@5.2.0: {}
 
   use-sync-external-store@1.7.0(react@19.3.1):
     dependencies:

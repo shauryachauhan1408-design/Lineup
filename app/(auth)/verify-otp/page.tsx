@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Managing e-queues for your guests is easy with Lineup",
 };
 
-export default async function LoginOrSignup({
+export default async function VerifyOtpPage({
   searchParams,
 }: {
   searchParams: Promise<{ email: string }>;
