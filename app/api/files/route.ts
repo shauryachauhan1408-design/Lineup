@@ -13,7 +13,7 @@ const router = createFilesRouter({
     if (!session?.user) {
       throw new FilesError("Unauthorized", "sign in");
     }
-    return { keyPrefix: `users/${session.user.id}/posters/` };
+    return { keyPrefix: `posters/` };
   },
 });
 
