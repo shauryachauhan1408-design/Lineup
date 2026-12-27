@@ -11,17 +11,22 @@ export const getBusinessEqueues = async (
 ) => {
   try {
     const client = getDb();
-    const businessEqueues = await client.businesses.findFirst({
+    const business = await client.businesses.findFirst({
       where: { slug: businessSlug },
-      include: {
-        equeues: {
-          orderBy: { id: "desc" },
-          skip: (page - 1) * PAGE_SIZE,
-          take: PAGE_SIZE,
-        },
-      },
     });
-    return businessEqueues;
+    if (!business) {
+      return null;
+    }
+    const equeues = await client.equeues.findMany({
+      where: { businessId: business.id },
+      orderBy: { id: "desc" },
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    });
+    return {
+      ...business,
+      equeues,
+    };
   } catch (error) {
     console.error("Error at getBusinessEqueues", error);
     return null;
