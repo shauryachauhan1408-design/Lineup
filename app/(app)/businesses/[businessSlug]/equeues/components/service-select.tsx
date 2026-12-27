@@ -16,9 +16,11 @@ import { searchServices } from "../actions";
 
 type Service = { id: string; name: string };
 
-export function ServiceSelect() {
+export function ServiceSelect({ defaultValue }: { defaultValue?: Service }) {
   const [services, setServices] = useState<Service[]>([]);
-  const [selected, setSelected] = useState<Service | null>(null);
+  const [selected, setSelected] = useState<Service | null>(
+    defaultValue ?? null,
+  );
   const [_pending, startTransiton] = useTransition();
   const handleSearch = useDebouncedCallback((query: string) => {
     startTransiton(async () => {

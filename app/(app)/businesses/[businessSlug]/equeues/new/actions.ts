@@ -41,5 +41,5 @@ export const createEqueue = async (
     console.error("Error at createEqueue", error);
     return { error: "Internal Server Error" };
   }
-  redirect(`/businesses/${business.slug}`);
+  redirect(`/businesses/${business.slug}/equeues`);
 };

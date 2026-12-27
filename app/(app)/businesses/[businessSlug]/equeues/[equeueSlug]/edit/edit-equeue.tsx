@@ -1,0 +1,116 @@
+"use client";
+
+import { useFiles } from "files-sdk/react";
+import { useActionState, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
+import { Upload } from "@/components/upload";
+import type { Equeue } from "@/db/types";
+import { env } from "@/env";
+import { ServiceSelect } from "../../components/service-select";
+import { editEqueue } from "./actions";
+
+export function EditEqueue({
+  equeue,
+  service,
+}: {
+  equeue: Equeue;
+  service: { id: string; name: string };
+}) {
+  const [state, formAction, pending] = useActionState(editEqueue, null);
+  const [posterKey, setPosterKey] = useState(equeue.posterKey ?? "");
+  const [isOpen, setIsOpen] = useState(equeue.isOpen);
+  const files = useFiles({ endpoint: "/api/files" });
+  return (
+    <div className="flex flex-col gap-6">
+      <form action={formAction}>
+        <FieldGroup>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <h1 className="text-xl font-bold">Edit equeue</h1>
+          </div>
+          <Field>
+            <Upload
+              onFileChange={(file) => {
+                file?.file instanceof File &&
+                  files.upload(file.file).then((p) => setPosterKey(p.key));
+              }}
+              defaultAvatar={
+                equeue.posterKey
+                  ? `${env.NEXT_PUBLIC_IMAGE_BASE_URL}/${equeue.posterKey}`
+                  : undefined
+              }
+            />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="name">Name</FieldLabel>
+            <Input
+              id="name"
+              type="text"
+              name="name"
+              placeholder="Shaving Queue"
+              defaultValue={equeue.name}
+              required
+            />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="description">Description</FieldLabel>
+            <Textarea
+              id="description"
+              name="description"
+              placeholder="Tell guests what you do, or share any quick waiting instructions..."
+              defaultValue={equeue.description ?? ""}
+            />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="charge">Charge</FieldLabel>
+            <Input
+              id="charge"
+              type="number"
+              name="charge"
+              placeholder="19"
+              min={0}
+              required
+              defaultValue={equeue.charge}
+            />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="service">Service</FieldLabel>
+            <ServiceSelect defaultValue={service} />
+          </Field>
+          <Field>
+            <div className="flex items-center space-x-2">
+              <Switch
+                id="is_open"
+                checked={isOpen}
+                onCheckedChange={(open) => setIsOpen(open)}
+              />
+              <Label htmlFor="is_open">Open</Label>
+            </div>
+          </Field>
+          <Field>
+            {state?.error && <p className="text-rose-500">{state.error}</p>}
+          </Field>
+          <Field>
+            <Button type="submit" disabled={pending}>
+              {pending ? (
+                <>
+                  <Spinner /> <span>Editing...</span>
+                </>
+              ) : (
+                <span>Edit</span>
+              )}
+            </Button>
+          </Field>
+        </FieldGroup>
+        <input hidden name="poster_key" value={posterKey} readOnly />
+        <input hidden name="is_open" value={isOpen ? 1 : 0} readOnly />
+        <input hidden name="equeue_id" value={equeue.id} readOnly />
+      </form>
+    </div>
+  );
+}

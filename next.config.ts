@@ -1,5 +1,6 @@
 import "./env";
 import type { NextConfig } from "next";
+import { env } from "./env";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -15,6 +16,14 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: {
     agentUpgrade: false,
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: new URL(env.AWS_ENDPOINT_URL_S3).hostname,
+      },
+    ],
   },
 };
 

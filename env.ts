@@ -13,5 +13,10 @@ export const env = createEnv({
     AWS_REGION: z.string(),
     S3_BUCKET: z.string(),
   },
-  experimental__runtimeEnv: {},
+  client: {
+    NEXT_PUBLIC_IMAGE_BASE_URL: z.url(),
+  },
+  experimental__runtimeEnv: {
+    NEXT_PUBLIC_IMAGE_BASE_URL: process.env.NEXT_PUBLIC_IMAGE_BASE_URL,
+  },
 });
