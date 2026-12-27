@@ -19,9 +19,7 @@ import { CategorySelect } from "./category-select";
 export function Onboarding() {
   const files = useFiles({ endpoint: "/api/files" });
   const [posterKey, setPosterKey] = useState("");
-  const [state, formAction, pending] = useActionState(onboardBusiness, {
-    error: null,
-  });
+  const [state, formAction, pending] = useActionState(onboardBusiness, null);
   return (
     <div className="flex flex-col gap-6">
       <form action={formAction}>
@@ -63,7 +61,7 @@ export function Onboarding() {
             <CategorySelect />
           </Field>
           <Field>
-            {state.error && <p className="text-rose-500">{state.error}</p>}
+            {state?.error && <p className="text-rose-500">{state.error}</p>}
           </Field>
           <Field>
             <Button type="submit" disabled={pending}>

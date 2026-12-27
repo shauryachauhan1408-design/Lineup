@@ -33,7 +33,7 @@ export function VerifyOtp({ email }: { email: string }) {
           toast.error(error.statusText);
           return;
         }
-        router.push("/");
+        router.push("/onboarding");
       } catch (error) {
         if (error instanceof AuthApiError) {
           toast.error(error.message);
