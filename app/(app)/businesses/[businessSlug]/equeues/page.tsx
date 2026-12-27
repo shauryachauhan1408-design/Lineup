@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getBusinessEqueues } from "./actions";
-import { Equeues } from "./equeues";
+import { Equeues } from "./components/equeues";
 
 export async function generateMetadata({
   params,

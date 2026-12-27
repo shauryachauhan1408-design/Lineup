@@ -1,9 +1,6 @@
 "use server";
 import { PAGE_SIZE } from "@/constants";
 import { getDb } from "@/db";
-import { getAuthServer } from "@/lib/auth/server";
-import { createSlug } from "@/lib/slug";
-import { createEqueueInput } from "./zod";
 
 export const getBusinessEqueues = async (
   businessSlug: string,
@@ -33,38 +30,28 @@ export const getBusinessEqueues = async (
   }
 };
 
-export const createEqueue = async (
-  _prevState: { error?: string },
-  formData: FormData,
-) => {
+export const searchServices = async (query: string) => {
   try {
-    const { data: session } = await getAuthServer().getSession();
-    if (!session?.user) {
-      return { error: "Unauthorised" };
-    }
     const client = getDb();
-    const business = await client.businesses.findFirst({
-      where: { ownerId: session.user.id },
-    });
-    if (!business) {
-      return { error: "Onboarding required" };
-    }
-    const input = createEqueueInput.parse({
-      name: formData.get("name") as string,
-      description: formData.get("description") as string,
-      posterKey: formData.get("poster_key") as string,
-      charge: formData.get("charge") as string,
-      serviceId: formData.get("service_id") as string,
-    });
-    await client.equeues.create({
-      data: {
-        ...input,
-        slug: createSlug(input.name),
-        businessId: business.id,
+    const services = await client.services.findMany({
+      where: {
+        name: {
+          startsWith: query,
+          mode: "insensitive",
+        },
+      },
+      select: {
+        id: true,
+        name: true,
+      },
+      take: 5,
+      orderBy: {
+        name: "asc",
       },
     });
+    return services;
   } catch (error) {
-    console.error("Error at createEqueue", error);
-    return { error: "Internal Server Error" };
+    console.error("Error at searchServices", error);
+    return [];
   }
 };
