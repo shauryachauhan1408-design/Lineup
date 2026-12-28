@@ -59,11 +59,11 @@ export function Upload({
   }
 
   return (
-    <div className={cn("flex flex-col items-center gap-4", className)}>
+    <div className={cn("", className)}>
       <div className="relative">
         <div
           className={cn(
-            "group/avatar relative h-24 w-24 cursor-pointer overflow-hidden rounded-full border border-dashed transition-colors",
+            "group/avatar relative cursor-pointer overflow-hidden bg-muted w-full h-36 rounded-2xl border border-dashed transition-colors",
             isDragging
               ? "border-primary bg-primary/5"
               : "border-muted-foreground/25 hover:border-muted-foreground/20",
@@ -101,15 +101,6 @@ export function Upload({
             <XIcon className="size-3.5" />
           </Button>
         )}
-      </div>
-
-      <div className="space-y-0.5 text-center">
-        <p className="text-sm font-medium">
-          {currentFile ? "Logo uploaded" : "Upload logo"}
-        </p>
-        <p className="text-muted-foreground text-xs">
-          PNG, JPG up to {formatBytes(maxSize)}
-        </p>
       </div>
 
       {errors.length > 0 && (

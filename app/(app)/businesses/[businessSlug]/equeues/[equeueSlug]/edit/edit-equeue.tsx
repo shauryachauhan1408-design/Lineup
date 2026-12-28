@@ -1,7 +1,8 @@
 "use client";
 
 import { useFiles } from "files-sdk/react";
-import { useActionState, useState } from "react";
+import { useActionState, useState, useTransition } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -13,7 +14,7 @@ import { Upload } from "@/components/upload";
 import type { Equeue } from "@/db/types";
 import { env } from "@/env";
 import { ServiceSelect } from "../../components/service-select";
-import { editEqueue } from "./actions";
+import { deleteEqueue, editEqueue } from "./actions";
 
 export function EditEqueue({
   equeue,
@@ -23,9 +24,19 @@ export function EditEqueue({
   service: { id: string; name: string };
 }) {
   const [state, formAction, pending] = useActionState(editEqueue, null);
+  const [deletePending, startDeleteTransition] = useTransition();
   const [posterKey, setPosterKey] = useState(equeue.posterKey ?? "");
   const [isOpen, setIsOpen] = useState(equeue.isOpen);
   const files = useFiles({ endpoint: "/api/files" });
+
+  const handleDelete = () => {
+    startDeleteTransition(async () => {
+      const { error } = await deleteEqueue(equeue.id);
+      if (error) {
+        toast.error(error);
+      }
+    });
+  };
   return (
     <div className="flex flex-col gap-6">
       <form action={formAction}>
@@ -34,6 +45,7 @@ export function EditEqueue({
             <h1 className="text-xl font-bold">Edit equeue</h1>
           </div>
           <Field>
+            <FieldLabel htmlFor="poster">Poster</FieldLabel>
             <Upload
               onFileChange={(file) => {
                 file?.file instanceof File &&
@@ -103,6 +115,19 @@ export function EditEqueue({
                 </>
               ) : (
                 <span>Edit</span>
+              )}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={handleDelete}
+              disabled={deletePending}
+            >
+              {deletePending ? (
+                <>
+                  <Spinner /> <span>Deleting...</span>
+                </>
+              ) : (
+                <span>Delete</span>
               )}
             </Button>
           </Field>

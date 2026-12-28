@@ -5,9 +5,7 @@ import { getAuthServer } from "@/lib/auth/server";
 import { createSlug } from "@/lib/slug";
 import { editEqueueInput } from "./zod";
 
-export const deleteEqueue = async (
-  id: string,
-): Promise<{ error: string } | null> => {
+export const deleteEqueue = async (id: string): Promise<{ error: string }> => {
   let business = null;
   try {
     const { data: session } = await getAuthServer().getSession();

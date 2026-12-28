@@ -23,6 +23,7 @@ export function NewEqueue() {
             <h1 className="text-xl font-bold">Create new equeue</h1>
           </div>
           <Field>
+            <FieldLabel htmlFor="poster">Poster</FieldLabel>
             <Upload
               onFileChange={(file) => {
                 file?.file instanceof File &&
