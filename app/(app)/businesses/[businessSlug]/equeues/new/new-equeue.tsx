@@ -19,9 +19,6 @@ export function NewEqueue() {
     <div className="flex flex-col gap-6">
       <form action={formAction}>
         <FieldGroup>
-          <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="text-xl font-bold">Create new equeue</h1>
-          </div>
           <Field>
             <FieldLabel htmlFor="poster">Poster</FieldLabel>
             <Upload
