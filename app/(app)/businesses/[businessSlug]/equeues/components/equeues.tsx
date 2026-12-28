@@ -1,6 +1,18 @@
 "use client";
 
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import Image from "next/image";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
 import type { Business, Equeue } from "@/db/types";
+import { env } from "@/env";
 
 export function Equeues({
   business,
@@ -10,9 +22,80 @@ export function Equeues({
   equeues: Equeue[];
 }) {
   return (
-    <div>
-      <div>{JSON.stringify(business)}</div>
-      <div>{JSON.stringify(equeues)}</div>
-    </div>
+    <section className="py-32">
+      <div className="container mx-auto">
+        <div className="flex flex-col items-center gap-12">
+          <header className="flex flex-col items-center gap-4 text-center">
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance md:text-4xl">
+              {business.name}
+            </h2>
+            <p className="max-w-2xl text-lg font-medium text-pretty text-muted-foreground md:text-xl">
+              {business.description}
+            </p>
+          </header>
+          <div className="grid w-full gap-6 grid-cols-1 md:grid-cols-4">
+            {equeues.map((equeue) => (
+              <Card
+                key={equeue.id}
+                className="grid grid-rows-[auto_auto_1fr_auto] overflow-hidden pt-0"
+              >
+                <Link
+                  href={`/businesses/${business.slug}/equeues/${equeue.slug}`}
+                  aria-hidden="true"
+                  className="block aspect-video w-full overflow-hidden bg-muted"
+                >
+                  <Image
+                    src={`${env.NEXT_PUBLIC_IMAGE_BASE_URL}/${equeue.posterKey}`}
+                    alt={equeue.name}
+                    className="h-full w-full object-cover object-center transition-opacity duration-300 hover:opacity-90"
+                    width={36}
+                    height={36}
+                  />
+                </Link>
+                <CardHeader className="gap-3">
+                  <h3 className="text-lg leading-snug font-semibold text-balance">
+                    <Link
+                      href={`/businesses/${business.slug}/equeues/${equeue.slug}`}
+                      className="underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
+                    >
+                      {equeue.name}
+                    </Link>
+                  </h3>
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                    <span className="font-medium text-foreground">
+                      {equeue.isOpen ? (
+                        <Badge>Open</Badge>
+                      ) : (
+                        <Badge variant="destructive">Closed</Badge>
+                      )}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="text-muted-foreground/40"
+                    >
+                      ·
+                    </span>
+                    <span className="text-muted-foreground">
+                      ${equeue.charge} Per Person
+                    </span>
+                  </p>
+                </CardHeader>
+                <CardContent>
+                  <p className="line-clamp-2 text-sm leading-relaxed text-pretty text-muted-foreground">
+                    {equeue.description}
+                  </p>
+                </CardContent>
+                <CardFooter>
+                  <Button className="w-full">
+                    Join
+                    <ArrowUpRightIcon data-icon="inline-end" />
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
