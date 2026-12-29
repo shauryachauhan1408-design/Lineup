@@ -2,7 +2,7 @@
 
 import type { SealedLiveQuery } from "@neon/realtime/client";
 import { useLiveQuery } from "@neon/realtime-react";
-import { UserIcon, XIcon } from "@phosphor-icons/react";
+import { CheckIcon, UserIcon } from "@phosphor-icons/react";
 import {
   Attachment,
   AttachmentAction,
@@ -11,14 +11,17 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from "@/components/ui/attachment";
+import { Spinner } from "@/components/ui/spinner";
 import type { GuestRow } from "@/lib/realtime/guests";
 
 export function LiveGuests({
   sealedQuery,
   equeueId,
+  isOwner,
 }: {
   sealedQuery: SealedLiveQuery<GuestRow>;
   equeueId: string;
+  isOwner: boolean;
 }) {
   const { data: guests } = useLiveQuery(sealedQuery, {
     async refreshQuery() {
@@ -32,32 +35,40 @@ export function LiveGuests({
     },
   });
   if (!guests) {
-    return <div className="text-center">Loading...</div>;
+    return (
+      <div className="flex justify-center items-center gap-2">
+        <Spinner />
+        Loading...
+      </div>
+    );
   }
   return (
     <div className="text-center gap-2">
-      <span className="text-xl m-2 mx-auto">
-        You'll behind <span className="font-semibold">{guests.length} </span>
-        guests in the queue.
-      </span>
-      {guests.length === 0 ? (
-        <div></div>
+      {isOwner ? (
+        guests.length === 0 ? (
+          <div> No guests</div>
+        ) : (
+          guests.map((guest) => (
+            <Attachment className="w-full" key={guest.id}>
+              <AttachmentMedia>
+                <UserIcon />
+              </AttachmentMedia>
+              <AttachmentContent>
+                <AttachmentTitle>{guest.name}</AttachmentTitle>
+              </AttachmentContent>
+              <AttachmentActions>
+                <AttachmentAction aria-label="Remove message-renderer.tsx">
+                  <CheckIcon />
+                </AttachmentAction>
+              </AttachmentActions>
+            </Attachment>
+          ))
+        )
       ) : (
-        guests.map((guest) => (
-          <Attachment className="w-full" key={guest.id}>
-            <AttachmentMedia>
-              <UserIcon />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>{guest.name}</AttachmentTitle>
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove message-renderer.tsx">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-        ))
+        <span className="m-2 mx-auto">
+          You'll behind <span className="font-semibold">{guests.length} </span>
+          guests in the queue.
+        </span>
       )}
     </div>
   );

@@ -1,9 +1,12 @@
 "use client";
 
 import type { SealedLiveQuery } from "@neon/realtime/client";
+import { PencilIcon } from "@phosphor-icons/react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { GoBack } from "@/app/(app)/components/go-back";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { Business, Equeue as EqueueType } from "@/db/types";
 import { env } from "@/env";
@@ -11,16 +14,33 @@ import type { GuestRow } from "@/lib/realtime/guests";
 import { Join } from "./join";
 
 export function Equeue({
+  business,
   equeue,
   sealedQuery,
+  isOwner,
 }: {
   business: Business;
   equeue: EqueueType;
   sealedQuery: SealedLiveQuery<GuestRow>;
+  isOwner: boolean;
 }) {
+  const router = useRouter();
   return (
     <div className="max-w-xl mx-auto p-2">
-      <GoBack pageTitle="Join Equeue" />
+      <div className="flex justify-center items-center">
+        <GoBack pageTitle="Join Equeue" />
+        {isOwner && (
+          <Button
+            onClick={() =>
+              router.push(
+                `/businesses/${business.slug}/equeues/${equeue.slug}/edit`,
+              )
+            }
+          >
+            <PencilIcon /> Edit
+          </Button>
+        )}
+      </div>
       <Card
         key={equeue.id}
         className="grid grid-rows-[auto_auto_1fr_auto] overflow-hidden pt-0"
@@ -61,7 +81,11 @@ export function Equeue({
           <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
             {equeue.description}
           </p>
-          <Join sealedQuery={sealedQuery} equeueId={equeue.id} />
+          <Join
+            isOwner={isOwner}
+            sealedQuery={sealedQuery}
+            equeueId={equeue.id}
+          />
         </CardContent>
       </Card>
     </div>

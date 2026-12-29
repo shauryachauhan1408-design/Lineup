@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getAuthServer } from "@/lib/auth/server";
 import { sealGuests } from "@/lib/realtime/guests";
 import { getBusiness } from "../../actions";
 import { getEqueue } from "./actions";
@@ -32,12 +33,18 @@ export default async function EqueuePage({
 }) {
   const { businessSlug, equeueSlug } = await params;
   const business = await getBusiness(businessSlug);
+  const { data: session } = await getAuthServer().getSession();
   const equeue = await getEqueue(equeueSlug);
   if (!business || !equeue) {
     notFound();
   }
   const sealedQuery = await sealGuests(equeue.id);
   return (
-    <Equeue business={business} equeue={equeue} sealedQuery={sealedQuery} />
+    <Equeue
+      isOwner={session?.user.id === business.ownerId}
+      business={business}
+      equeue={equeue}
+      sealedQuery={sealedQuery}
+    />
   );
 }

@@ -15,9 +15,11 @@ import { LiveGuests } from "./live-guests";
 export function Join({
   sealedQuery,
   equeueId,
+  isOwner,
 }: {
   sealedQuery: SealedLiveQuery<GuestRow>;
   equeueId: string;
+  isOwner: boolean;
 }) {
   const [client] = useState(() =>
     createRealtimeClient({
@@ -31,33 +33,43 @@ export function Join({
       <div className="flex flex-col gap-6 ">
         <form action={formAction}>
           <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="name">Name</FieldLabel>
-              <Input
-                id="name"
-                type="text"
-                name="name"
-                placeholder="John Doe"
-                required
-              />
-            </Field>
-            <Field>
-              {state?.error && <p className="text-rose-500">{state.error}</p>}
-            </Field>
+            {!isOwner && (
+              <>
+                <Field>
+                  <FieldLabel htmlFor="name">Name</FieldLabel>
+                  <Input
+                    id="name"
+                    type="text"
+                    name="name"
+                    placeholder="John Doe"
+                    required
+                  />
+                </Field>
+                <Field>
+                  {state?.error && (
+                    <p className="text-rose-500">{state.error}</p>
+                  )}
+                </Field>
 
-            <Field>
-              <Button type="submit" disabled={pending}>
-                {pending ? (
-                  <>
-                    <Spinner /> <span>Joining...</span>
-                  </>
-                ) : (
-                  <span>Join</span>
-                )}
-              </Button>
-            </Field>
+                <Field>
+                  <Button type="submit" disabled={pending}>
+                    {pending ? (
+                      <>
+                        <Spinner /> <span>Joining...</span>
+                      </>
+                    ) : (
+                      <span>Join</span>
+                    )}
+                  </Button>
+                </Field>
+              </>
+            )}
             <RealtimeProvider client={client}>
-              <LiveGuests sealedQuery={sealedQuery} equeueId={equeueId} />
+              <LiveGuests
+                isOwner={isOwner}
+                sealedQuery={sealedQuery}
+                equeueId={equeueId}
+              />
             </RealtimeProvider>
           </FieldGroup>
           <input hidden name="equeue_id" value={equeueId} readOnly />
