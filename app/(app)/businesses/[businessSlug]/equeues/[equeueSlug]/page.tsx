@@ -35,11 +35,5 @@ export default async function EqueuePage({
   if (!business || !equeue) {
     notFound();
   }
-  return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <Equeue business={business} equeue={equeue} />
-      </div>
-    </div>
-  );
+  return <Equeue business={business} equeue={equeue} />;
 }
