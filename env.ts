@@ -12,11 +12,17 @@ export const env = createEnv({
     AWS_SECRET_ACCESS_KEY: z.string(),
     AWS_REGION: z.string(),
     S3_BUCKET: z.string(),
+    NEON_REALTIME_URL: z.url(),
+    NEON_REALTIME_SECRET: z.string(),
+    DATABASE: z.string(),
   },
   client: {
     NEXT_PUBLIC_IMAGE_BASE_URL: z.url(),
+    NEXT_PUBLIC_NEON_REALTIME_WSS_URL: z.url(),
   },
   experimental__runtimeEnv: {
     NEXT_PUBLIC_IMAGE_BASE_URL: process.env.NEXT_PUBLIC_IMAGE_BASE_URL,
+    NEXT_PUBLIC_NEON_REALTIME_WSS_URL:
+      process.env.NEXT_PUBLIC_NEON_REALTIME_WSS_URL,
   },
 });

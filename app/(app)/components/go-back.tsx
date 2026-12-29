@@ -8,7 +8,7 @@ import { ButtonGroup } from "@/components/ui/button-group";
 export function GoBack({ pageTitle }: { pageTitle: string }) {
   const router = useRouter();
   return (
-    <div className="w-full">
+    <div className="w-full m-4 mx-auto">
       <ButtonGroup>
         <ButtonGroup className="hidden sm:flex">
           <Button

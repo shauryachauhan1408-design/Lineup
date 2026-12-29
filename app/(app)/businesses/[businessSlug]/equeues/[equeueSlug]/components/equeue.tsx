@@ -1,21 +1,26 @@
 "use client";
 
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import type { SealedLiveQuery } from "@neon/realtime/client";
 import Image from "next/image";
+import { GoBack } from "@/app/(app)/components/go-back";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { Business, Equeue as EqueueType } from "@/db/types";
 import { env } from "@/env";
+import type { GuestRow } from "@/lib/realtime/guests";
+import { Join } from "./join";
 
-export function Equeue({ equeue }: { business: Business; equeue: EqueueType }) {
+export function Equeue({
+  equeue,
+  sealedQuery,
+}: {
+  business: Business;
+  equeue: EqueueType;
+  sealedQuery: SealedLiveQuery<GuestRow>;
+}) {
   return (
-    <div className="max-w-3xl mx-auto p-2">
+    <div className="max-w-xl mx-auto p-2">
+      <GoBack pageTitle="Join Equeue" />
       <Card
         key={equeue.id}
         className="grid grid-rows-[auto_auto_1fr_auto] overflow-hidden pt-0"
@@ -56,13 +61,8 @@ export function Equeue({ equeue }: { business: Business; equeue: EqueueType }) {
           <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
             {equeue.description}
           </p>
+          <Join sealedQuery={sealedQuery} equeueId={equeue.id} />
         </CardContent>
-        <CardFooter>
-          <Button className="w-full">
-            Join
-            <ArrowUpRightIcon data-icon="inline-end" />
-          </Button>
-        </CardFooter>
       </Card>
     </div>
   );

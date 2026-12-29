@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { sealGuests } from "@/lib/realtime/guests";
 import { getBusiness } from "../../actions";
 import { getEqueue } from "./actions";
-import { Equeue } from "./equeue";
+import { Equeue } from "./components/equeue";
 
 export async function generateMetadata({
   params,
@@ -35,5 +36,8 @@ export default async function EqueuePage({
   if (!business || !equeue) {
     notFound();
   }
-  return <Equeue business={business} equeue={equeue} />;
+  const sealedQuery = await sealGuests(equeue.id);
+  return (
+    <Equeue business={business} equeue={equeue} sealedQuery={sealedQuery} />
+  );
 }
