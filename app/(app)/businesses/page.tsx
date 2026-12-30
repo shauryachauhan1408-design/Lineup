@@ -7,7 +7,12 @@ export const metadata: Metadata = {
   description: "Managing e-queues for your guests is easy with Lineup",
 };
 
-export default async function BusinessesPage() {
-  const businesses = await getBusinesses();
+export default async function BusinessesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page: number }>;
+}) {
+  const { page = 1 } = await searchParams;
+  const businesses = await getBusinesses(page);
   return <Businesses businesses={businesses} />;
 }

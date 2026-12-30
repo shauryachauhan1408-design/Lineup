@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { Business } from "@/db/types";
 import { env } from "@/env";
+import { AppPagination } from "../components/app-pagination";
 
 export function Businesses({ businesses }: { businesses: Business[] }) {
   return (
@@ -63,6 +64,7 @@ export function Businesses({ businesses }: { businesses: Business[] }) {
           </div>
         </div>
       </div>
+      <AppPagination />
     </section>
   );
 }

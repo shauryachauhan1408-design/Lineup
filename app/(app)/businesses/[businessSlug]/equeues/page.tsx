@@ -25,11 +25,14 @@ export async function generateMetadata({
 
 export default async function EqueuesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ businessSlug: string }>;
+  searchParams: Promise<{ page: number }>;
 }) {
   const { businessSlug } = await params;
-  const business = await getBusinessEqueues(businessSlug);
+  const { page = 1 } = await searchParams;
+  const business = await getBusinessEqueues(businessSlug, page);
   const { data: session } = await getAuthServer().getSession();
 
   if (!business) {

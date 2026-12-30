@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +22,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", "font-sans", figtree.variable)}
     >
       <body className="min-h-full flex flex-col">
-        <main>{children}</main> <Toaster />
+        <main>
+          <NuqsAdapter>{children}</NuqsAdapter>
+        </main>
+        <Toaster />
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { PlusIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AppPagination } from "@/app/(app)/components/app-pagination";
 import { GoBack } from "@/app/(app)/components/go-back";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,7 +43,7 @@ export function Equeues({
               )}
             </div>
             <span className="font-medium text-foreground">
-              <Badge>{business.category}</Badge>
+              <Badge variant="outline">{business.category}</Badge>
             </span>
             <p className="text-md font-medium text-pretty text-muted-foreground line-clamp-2 leading-relaxed">
               {business.description}
@@ -106,6 +107,7 @@ export function Equeues({
           </div>
         </div>
       </div>
+      <AppPagination />
     </section>
   );
 }
