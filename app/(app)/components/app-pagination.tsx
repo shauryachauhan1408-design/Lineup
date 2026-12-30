@@ -17,7 +17,7 @@ export function AppPagination() {
     }),
   );
   return (
-    <Pagination className="mx-0 w-auto">
+    <Pagination className="mx-0 w-auto my-4">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
