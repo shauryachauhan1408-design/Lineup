@@ -17,72 +17,89 @@ export function NewEqueue() {
   const [posterKey, setPosterKey] = useState("");
   const files = useFiles({ endpoint: "/api/files" });
   return (
-    <div className="flex flex-col gap-6">
-      <span className="text-xl text-center">
-        <GoBack />
-        Create Equeue
-      </span>
-      <form action={formAction}>
-        <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="poster">Poster</FieldLabel>
-            <Upload
-              onFileChange={(file) => {
-                file?.file instanceof File &&
-                  files.upload(file.file).then((p) => setPosterKey(p.key));
-              }}
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="name">Name</FieldLabel>
-            <Input
-              id="name"
-              type="text"
-              name="name"
-              placeholder="Shaving Queue"
-              required
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="description">Description</FieldLabel>
-            <Textarea
-              id="description"
-              name="description"
-              placeholder="Tell guests what you do, or share any quick waiting instructions..."
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="charge">Charge</FieldLabel>
-            <Input
-              id="charge"
-              type="number"
-              name="charge"
-              placeholder="19"
-              min={0}
-              required
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="service">Service</FieldLabel>
-            <ServiceSelect />
-          </Field>
-          <Field>
-            {state?.error && <p className="text-rose-500">{state.error}</p>}
-          </Field>
-          <Field>
-            <Button type="submit" disabled={pending}>
-              {pending ? (
-                <>
-                  <Spinner /> <span>Creating...</span>
-                </>
-              ) : (
-                <span>Create</span>
-              )}
-            </Button>
-          </Field>
-        </FieldGroup>
-        <input hidden name="poster_key" value={posterKey} readOnly />
-      </form>
-    </div>
+    <section className="py-32">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col items-center gap-12">
+          <header className="w-full max-w-4xl flex flex-col items-start gap-2">
+            <div className="w-full flex items-center justify-between">
+              <h2 className="text-xl tracking-tight text-balance">
+                <GoBack />
+                Create e-queue
+              </h2>
+            </div>
+          </header>
+          <div className="grid w-full max-w-4xl">
+            <form action={formAction}>
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="poster">Poster</FieldLabel>
+                  <Upload
+                    onFileChange={(file) => {
+                      file?.file instanceof File &&
+                        files
+                          .upload(file.file)
+                          .then((p) => setPosterKey(p.key));
+                    }}
+                  />
+                </Field>
+                <FieldGroup className="grid grid-cols-1 md:grid-cols-3">
+                  <Field>
+                    <FieldLabel htmlFor="name">Name</FieldLabel>
+                    <Input
+                      id="name"
+                      type="text"
+                      name="name"
+                      placeholder="Shaving Queue"
+                      required
+                    />
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="charge">Charge</FieldLabel>
+                    <Input
+                      id="charge"
+                      type="number"
+                      name="charge"
+                      placeholder="19"
+                      min={0}
+                      required
+                    />
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="service">Service</FieldLabel>
+                    <ServiceSelect />
+                  </Field>
+                </FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="description">Description</FieldLabel>
+                  <Textarea
+                    id="description"
+                    name="description"
+                    placeholder="Tell guests what you do, or share any quick waiting instructions..."
+                  />
+                </Field>
+
+                <Field>
+                  {state?.error && (
+                    <p className="text-rose-500">{state.error}</p>
+                  )}
+                </Field>
+                <div className="flex justify-end items-center">
+                  <Button type="submit" disabled={pending}>
+                    {pending ? (
+                      <>
+                        <Spinner /> <span>Submitting...</span>
+                      </>
+                    ) : (
+                      <>Submit</>
+                    )}
+                  </Button>
+                </div>
+              </FieldGroup>
+              <input hidden name="poster_key" value={posterKey} readOnly />
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
