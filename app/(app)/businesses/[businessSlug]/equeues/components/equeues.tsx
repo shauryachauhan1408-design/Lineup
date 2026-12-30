@@ -39,7 +39,10 @@ export function Equeues({
                 </Button>
               )}
             </div>
-            <p className="text-md font-medium text-pretty text-muted-foreground">
+            <span className="font-medium text-foreground">
+              <Badge>{business.category}</Badge>
+            </span>
+            <p className="text-md font-medium text-pretty text-muted-foreground line-clamp-2 leading-relaxed">
               {business.description}
             </p>
           </header>

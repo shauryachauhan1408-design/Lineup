@@ -41,5 +41,5 @@ export const onboardBusiness = async (
     console.error("Error at onboardBusiness", error);
     return { error: "Internal Server Error" };
   }
-  redirect(`/businesses/${business.slug}`);
+  redirect(`/businesses/${business.slug}/equeues`);
 };

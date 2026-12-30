@@ -4,6 +4,7 @@ import type { SealedLiveQuery } from "@neon/realtime/client";
 import { PencilIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import type { Business, Equeue as EqueueType } from "@/db/types";
@@ -51,7 +52,14 @@ export function Equeue({
                 )}
               </ButtonGroup>
             </div>
-            <p className="text-md font-medium text-pretty text-muted-foreground">
+            <span className="font-medium text-foreground">
+              {equeue.isOpen ? (
+                <Badge>Open</Badge>
+              ) : (
+                <Badge variant="destructive">Closed</Badge>
+              )}
+            </span>
+            <p className="text-md font-medium text-pretty text-muted-foreground line-clamp-2 leading-relaxed">
               {equeue.description}
             </p>
           </header>

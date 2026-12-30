@@ -16,7 +16,7 @@ export default async function OnboardingPage() {
     where: { ownerId: session?.user.id },
   });
   if (business) {
-    redirect(`/businesses/${business.slug}`);
+    redirect(`/businesses/${business.slug}/equeues`);
   }
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
