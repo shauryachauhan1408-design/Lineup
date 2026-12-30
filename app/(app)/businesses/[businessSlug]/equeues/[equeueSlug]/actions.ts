@@ -34,7 +34,9 @@ export const joinQueue = async (
       visiterId = uuidv7();
     }
     const client = getDb();
-    const guest = await client.guests.findFirst({ where: { visiterId } });
+    const guest = await client.guests.findFirst({
+      where: { visiterId, equeueId },
+    });
     if (guest) {
       return { error: "You're already in a queue" };
     }
@@ -53,18 +55,14 @@ export const joinQueue = async (
   }
 };
 
-export const leaveQueue = async (equeueId: string) => {
+export const removeFromQueue = async (equeueId: string, visiterId: string) => {
   try {
-    const cookieStore = await cookies();
-    const visiterId = cookieStore.get("visiter_id")?.value;
-
-    if (!visiterId) {
-      return { error: "You're not in a queue" };
-    }
     const client = getDb();
-    const guest = await client.guests.findFirst({ where: { visiterId } });
+    const guest = await client.guests.findFirst({
+      where: { equeueId, visiterId },
+    });
     if (!guest) {
-      return { error: "You're not in a queue" };
+      return { error: "Guest not in a queue" };
     }
     await client.guests.delete({
       where: {
@@ -72,8 +70,9 @@ export const leaveQueue = async (equeueId: string) => {
         visiterId,
       },
     });
-    cookieStore.set("visiter_id", visiterId);
+    return { error: null };
   } catch (error) {
-    console.error("Error at leaveQueue", error);
+    console.error("Error at removeFromQueue", error);
+    return { error: "Internal Server Error" };
   }
 };

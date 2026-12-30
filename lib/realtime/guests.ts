@@ -1,6 +1,6 @@
 import "server-only";
 
-import { desc, eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { getRealtimeDb } from "@/db/realtime";
 import { guests } from "@/db/schema/app";
 import { getRealtime } from ".";
@@ -15,7 +15,7 @@ function guestsQuery(equeueId: string) {
     })
     .from(guests)
     .where(eq(guests.equeueId, equeueId))
-    .orderBy(desc(guests.id));
+    .orderBy(asc(guests.id));
 }
 
 export type GuestRow = Awaited<ReturnType<typeof guestsQuery>>[number];

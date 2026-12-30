@@ -3,6 +3,8 @@
 import type { SealedLiveQuery } from "@neon/realtime/client";
 import { useLiveQuery } from "@neon/realtime-react";
 import { CheckIcon, UserIcon } from "@phosphor-icons/react";
+import { useTransition } from "react";
+import { toast } from "sonner";
 import {
   Attachment,
   AttachmentAction,
@@ -13,14 +15,27 @@ import {
 } from "@/components/ui/attachment";
 import { Spinner } from "@/components/ui/spinner";
 import type { GuestRow } from "@/lib/realtime/guests";
+import { removeFromQueue } from "../actions";
 
 export function LiveGuests({
   sealedQuery,
   equeueId,
+  isOwner,
 }: {
   sealedQuery: SealedLiveQuery<GuestRow>;
   equeueId: string;
+  isOwner: boolean;
 }) {
+  const [_pending, startTransition] = useTransition();
+  const handleRemove = (equeueId: string, visiterId: string) => {
+    startTransition(async () => {
+      const { error } = await removeFromQueue(equeueId, visiterId);
+      if (error) {
+        toast.error(error);
+        return;
+      }
+    });
+  };
   const { data: guests } = useLiveQuery(sealedQuery, {
     async refreshQuery() {
       const res = await fetch("/api/guests/live-query", {
@@ -53,11 +68,17 @@ export function LiveGuests({
             <AttachmentContent>
               <AttachmentTitle>{guest.name}</AttachmentTitle>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove message-renderer.tsx">
-                <CheckIcon />
-              </AttachmentAction>
-            </AttachmentActions>
+            {isOwner && (
+              <AttachmentActions>
+                <AttachmentAction
+                  onClick={() =>
+                    handleRemove(guest.equeue_id, guest.visiter_id)
+                  }
+                >
+                  <CheckIcon />
+                </AttachmentAction>
+              </AttachmentActions>
+            )}
           </Attachment>
         ))
       )}

@@ -37,7 +37,11 @@ export function Equeue({
                 {equeue.name}
               </h2>
               <ButtonGroup>
-                <WatchDialog sealedQuery={sealedQuery} equeueId={equeue.id} />
+                <WatchDialog
+                  sealedQuery={sealedQuery}
+                  equeueId={equeue.id}
+                  isOwner={isOwner}
+                />
                 {isOwner ? (
                   <Button
                     variant="secondary"

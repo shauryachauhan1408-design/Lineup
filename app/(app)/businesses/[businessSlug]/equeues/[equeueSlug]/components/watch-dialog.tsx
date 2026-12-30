@@ -25,9 +25,11 @@ import { LiveGuests } from "./live-guests";
 export function WatchDialog({
   sealedQuery,
   equeueId,
+  isOwner,
 }: {
   sealedQuery: SealedLiveQuery<GuestRow>;
   equeueId: string;
+  isOwner: boolean;
 }) {
   const [client] = useState(() =>
     createRealtimeClient({
@@ -52,7 +54,11 @@ export function WatchDialog({
           </DialogDescription>
         </DialogHeader>
         <RealtimeProvider client={client}>
-          <LiveGuests sealedQuery={sealedQuery} equeueId={equeueId} />
+          <LiveGuests
+            sealedQuery={sealedQuery}
+            equeueId={equeueId}
+            isOwner={isOwner}
+          />
         </RealtimeProvider>
         <DialogFooter>
           <DialogClose render={<Button variant="outline">Close</Button>} />
