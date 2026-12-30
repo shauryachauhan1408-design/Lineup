@@ -4,6 +4,7 @@ import { PlusIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { GoBack } from "@/app/(app)/components/go-back";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -27,6 +28,7 @@ export function Equeues({
           <header className="w-full max-w-4xl flex flex-col items-start gap-2">
             <div className="w-full flex items-center justify-between">
               <h2 className="text-xl tracking-tight text-balance">
+                <GoBack />
                 {business.name}
               </h2>
               {isOwner && (

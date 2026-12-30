@@ -4,6 +4,7 @@ import type { SealedLiveQuery } from "@neon/realtime/client";
 import { PencilIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { GoBack } from "@/app/(app)/components/go-back";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
@@ -32,6 +33,7 @@ export function Equeue({
           <header className="w-full max-w-4xl flex flex-col items-start gap-2">
             <div className="w-full flex items-center justify-between">
               <h2 className="text-xl tracking-tight text-balance">
+                <GoBack />
                 {equeue.name}
               </h2>
               <ButtonGroup>

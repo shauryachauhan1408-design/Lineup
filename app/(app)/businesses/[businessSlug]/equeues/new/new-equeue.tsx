@@ -2,6 +2,7 @@
 
 import { useFiles } from "files-sdk/react";
 import { useActionState, useState } from "react";
+import { GoBack } from "@/app/(app)/components/go-back";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -17,7 +18,10 @@ export function NewEqueue() {
   const files = useFiles({ endpoint: "/api/files" });
   return (
     <div className="flex flex-col gap-6">
-      <span className="text-xl text-center">Create Equeue</span>
+      <span className="text-xl text-center">
+        <GoBack />
+        Create Equeue
+      </span>
       <form action={formAction}>
         <FieldGroup>
           <Field>

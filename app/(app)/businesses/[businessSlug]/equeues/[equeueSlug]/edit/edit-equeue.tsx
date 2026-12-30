@@ -3,6 +3,7 @@
 import { useFiles } from "files-sdk/react";
 import { useActionState, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { GoBack } from "@/app/(app)/components/go-back";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -39,7 +40,10 @@ export function EditEqueue({
   };
   return (
     <div className="flex flex-col gap-6">
-      <span className="text-xl text-center">Edit Equeue</span>
+      <span className="text-xl text-center">
+        <GoBack />
+        Edit Equeue
+      </span>
       <form action={formAction}>
         <FieldGroup>
           <Field>
