@@ -17,6 +17,7 @@ export function NewEqueue() {
   const files = useFiles({ endpoint: "/api/files" });
   return (
     <div className="flex flex-col gap-6">
+      <span className="text-xl text-center">Create Equeue</span>
       <form action={formAction}>
         <FieldGroup>
           <Field>

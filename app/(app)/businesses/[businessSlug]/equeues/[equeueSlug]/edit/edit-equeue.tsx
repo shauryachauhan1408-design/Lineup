@@ -39,6 +39,7 @@ export function EditEqueue({
   };
   return (
     <div className="flex flex-col gap-6">
+      <span className="text-xl text-center">Edit Equeue</span>
       <form action={formAction}>
         <FieldGroup>
           <Field>

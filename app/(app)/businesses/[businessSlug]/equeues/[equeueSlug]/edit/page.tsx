@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GoBack } from "@/app/(app)/components/go-back";
 import { getDb } from "@/db";
 import { getEqueue } from "../actions";
 import { EditEqueue } from "./edit-equeue";
@@ -29,7 +28,6 @@ export default async function EditEqueuePage({
   }
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
-      <GoBack pageTitle="Edit Equeue" />
       <div className="w-full max-w-sm">
         <EditEqueue service={service} equeue={equeue} />
       </div>

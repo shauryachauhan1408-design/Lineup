@@ -24,7 +24,9 @@ const nextConfig: NextConfig = {
         hostname: new URL(env.AWS_ENDPOINT_URL_S3).hostname,
       },
     ],
+    dangerouslyAllowLocalIP: true,
   },
+  serverExternalPackages: ["@neondatabase/serverless", "drizzle-orm"],
 };
 
 export default nextConfig;

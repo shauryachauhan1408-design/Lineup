@@ -17,11 +17,9 @@ import type { GuestRow } from "@/lib/realtime/guests";
 export function LiveGuests({
   sealedQuery,
   equeueId,
-  isOwner,
 }: {
   sealedQuery: SealedLiveQuery<GuestRow>;
   equeueId: string;
-  isOwner: boolean;
 }) {
   const { data: guests } = useLiveQuery(sealedQuery, {
     async refreshQuery() {
@@ -44,31 +42,24 @@ export function LiveGuests({
   }
   return (
     <div className="text-center gap-2">
-      {isOwner ? (
-        guests.length === 0 ? (
-          <div> No guests</div>
-        ) : (
-          guests.map((guest) => (
-            <Attachment className="w-full" key={guest.id}>
-              <AttachmentMedia>
-                <UserIcon />
-              </AttachmentMedia>
-              <AttachmentContent>
-                <AttachmentTitle>{guest.name}</AttachmentTitle>
-              </AttachmentContent>
-              <AttachmentActions>
-                <AttachmentAction aria-label="Remove message-renderer.tsx">
-                  <CheckIcon />
-                </AttachmentAction>
-              </AttachmentActions>
-            </Attachment>
-          ))
-        )
+      {guests.length === 0 ? (
+        <div> No guests</div>
       ) : (
-        <span className="m-2 mx-auto">
-          You'll behind <span className="font-semibold">{guests.length} </span>
-          guests in the queue.
-        </span>
+        guests.map((guest) => (
+          <Attachment className="w-full" key={guest.id}>
+            <AttachmentMedia>
+              <UserIcon />
+            </AttachmentMedia>
+            <AttachmentContent>
+              <AttachmentTitle>{guest.name}</AttachmentTitle>
+            </AttachmentContent>
+            <AttachmentActions>
+              <AttachmentAction aria-label="Remove message-renderer.tsx">
+                <CheckIcon />
+              </AttachmentAction>
+            </AttachmentActions>
+          </Attachment>
+        ))
       )}
     </div>
   );

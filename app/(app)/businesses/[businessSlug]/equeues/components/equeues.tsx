@@ -1,39 +1,49 @@
 "use client";
 
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { Business, Equeue } from "@/db/types";
 import { env } from "@/env";
 
 export function Equeues({
   business,
   equeues,
+  isOwner,
 }: {
   business: Business;
   equeues: Equeue[];
+  isOwner: boolean;
 }) {
+  const router = useRouter();
   return (
     <section className="py-32">
       <div className="container mx-auto">
         <div className="flex flex-col items-center gap-12">
-          <header className="flex flex-col items-center gap-4 text-center">
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance md:text-4xl">
-              {business.name}
-            </h2>
-            <p className="max-w-2xl text-lg font-medium text-pretty text-muted-foreground md:text-xl">
+          <header className="w-full max-w-4xl flex flex-col items-start gap-2">
+            <div className="w-full flex items-center justify-between">
+              <h2 className="text-xl tracking-tight text-balance">
+                {business.name}
+              </h2>
+              {isOwner && (
+                <Button
+                  onClick={() =>
+                    router.push(`/businesses/${business.slug}/equeues/new`)
+                  }
+                >
+                  <PlusIcon /> Create
+                </Button>
+              )}
+            </div>
+            <p className="text-md font-medium text-pretty text-muted-foreground">
               {business.description}
             </p>
           </header>
-          <div className="grid w-full gap-6 grid-cols-1 md:grid-cols-4">
+          <div className="grid w-full max-w-4xl gap-6 grid-cols-1 md:grid-cols-3">
             {equeues.map((equeue) => (
               <Card
                 key={equeue.id}
@@ -50,6 +60,7 @@ export function Equeues({
                     className="h-full w-full object-cover object-center transition-opacity duration-300 hover:opacity-90"
                     width={36}
                     height={36}
+                    unoptimized
                   />
                 </Link>
                 <CardHeader className="gap-3">
@@ -85,12 +96,6 @@ export function Equeues({
                     {equeue.description}
                   </p>
                 </CardContent>
-                <CardFooter>
-                  <Button className="w-full">
-                    Join
-                    <ArrowUpRightIcon data-icon="inline-end" />
-                  </Button>
-                </CardFooter>
               </Card>
             ))}
           </div>

@@ -4,14 +4,13 @@ import type { SealedLiveQuery } from "@neon/realtime/client";
 import { PencilIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { GoBack } from "@/app/(app)/components/go-back";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { ButtonGroup } from "@/components/ui/button-group";
 import type { Business, Equeue as EqueueType } from "@/db/types";
 import { env } from "@/env";
 import type { GuestRow } from "@/lib/realtime/guests";
-import { Join } from "./join";
+import { JoinDialog } from "./join-dialog";
+import { WatchDialog } from "./watch-dialog";
 
 export function Equeue({
   business,
@@ -26,68 +25,51 @@ export function Equeue({
 }) {
   const router = useRouter();
   return (
-    <div className="max-w-xl mx-auto p-2">
-      <div className="flex justify-center items-center">
-        <GoBack pageTitle="Join Equeue" />
-        {isOwner && (
-          <Button
-            onClick={() =>
-              router.push(
-                `/businesses/${business.slug}/equeues/${equeue.slug}/edit`,
-              )
-            }
+    <section className="py-32">
+      <div className="container mx-auto">
+        <div className="flex flex-col items-center gap-12">
+          <header className="w-full max-w-4xl flex flex-col items-start gap-2">
+            <div className="w-full flex items-center justify-between">
+              <h2 className="text-xl tracking-tight text-balance">
+                {equeue.name}
+              </h2>
+              <ButtonGroup>
+                <WatchDialog sealedQuery={sealedQuery} equeueId={equeue.id} />
+                {isOwner ? (
+                  <Button
+                    variant="secondary"
+                    onClick={() =>
+                      router.push(
+                        `/businesses/${business.slug}/equeues/${equeue.slug}/edit`,
+                      )
+                    }
+                  >
+                    <PencilIcon /> Edit
+                  </Button>
+                ) : (
+                  <JoinDialog equeueId={equeue.id} />
+                )}
+              </ButtonGroup>
+            </div>
+            <p className="text-md font-medium text-pretty text-muted-foreground">
+              {equeue.description}
+            </p>
+          </header>
+          <div
+            aria-hidden="true"
+            className="block aspect-video w-full max-w-4xl overflow-hidden bg-muted"
           >
-            <PencilIcon /> Edit
-          </Button>
-        )}
-      </div>
-      <Card
-        key={equeue.id}
-        className="grid grid-rows-[auto_auto_1fr_auto] overflow-hidden pt-0"
-      >
-        <div
-          aria-hidden="true"
-          className="block aspect-video w-full overflow-hidden bg-muted"
-        >
-          <Image
-            src={`${env.NEXT_PUBLIC_IMAGE_BASE_URL}/${equeue.posterKey}`}
-            alt={equeue.name}
-            className="h-full w-full object-cover object-center transition-opacity duration-300 hover:opacity-90"
-            width={36}
-            height={36}
-          />
+            <Image
+              src={`${env.NEXT_PUBLIC_IMAGE_BASE_URL}/${equeue.posterKey}`}
+              alt={equeue.name}
+              className="h-full w-full object-cover object-center transition-opacity duration-300 hover:opacity-90"
+              width={36}
+              height={36}
+              unoptimized
+            />
+          </div>
         </div>
-        <CardHeader className="gap-3">
-          <h3 className="text-lg leading-snug font-semibold text-balance">
-            {equeue.name}
-          </h3>
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-            <span className="font-medium text-foreground">
-              {equeue.isOpen ? (
-                <Badge>Open</Badge>
-              ) : (
-                <Badge variant="destructive">Closed</Badge>
-              )}
-            </span>
-            <span aria-hidden="true" className="text-muted-foreground/40">
-              ·
-            </span>
-            <span className="text-muted-foreground">
-              ${equeue.charge} Per Person
-            </span>
-          </p>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
-            {equeue.description}
-          </p>
-          <Join
-            isOwner={isOwner}
-            sealedQuery={sealedQuery}
-            equeueId={equeue.id}
-          />
-        </CardContent>
-      </Card>
-    </div>
+      </div>
+    </section>
   );
 }

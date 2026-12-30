@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getAuthServer } from "@/lib/auth/server";
 import { getBusinessEqueues } from "./actions";
 import { Equeues } from "./components/equeues";
 
@@ -29,8 +30,16 @@ export default async function EqueuesPage({
 }) {
   const { businessSlug } = await params;
   const business = await getBusinessEqueues(businessSlug);
+  const { data: session } = await getAuthServer().getSession();
+
   if (!business) {
     notFound();
   }
-  return <Equeues business={business} equeues={business.equeues} />;
+  return (
+    <Equeues
+      isOwner={session?.user.id === business.ownerId}
+      business={business}
+      equeues={business.equeues}
+    />
+  );
 }
