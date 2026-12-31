@@ -19,11 +19,13 @@ export function Equeue({
   equeue,
   sealedQuery,
   isOwner,
+  page,
 }: {
   business: Business;
   equeue: EqueueType;
   sealedQuery: SealedLiveQuery<GuestRow>;
   isOwner: boolean;
+  page: number;
 }) {
   const router = useRouter();
   return (
@@ -41,6 +43,7 @@ export function Equeue({
                   sealedQuery={sealedQuery}
                   equeueId={equeue.id}
                   isOwner={isOwner}
+                  page={page}
                 />
                 {isOwner ? (
                   <Button

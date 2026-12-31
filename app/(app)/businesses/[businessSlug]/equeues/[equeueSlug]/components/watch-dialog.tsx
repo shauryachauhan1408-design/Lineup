@@ -25,10 +25,12 @@ export function WatchDialog({
   sealedQuery,
   equeueId,
   isOwner,
+  page,
 }: {
   sealedQuery: SealedLiveQuery<GuestRow>;
   equeueId: string;
   isOwner: boolean;
+  page: number;
 }) {
   const [client] = useState(() =>
     createRealtimeClient({
@@ -57,6 +59,7 @@ export function WatchDialog({
             sealedQuery={sealedQuery}
             equeueId={equeueId}
             isOwner={isOwner}
+            page={page}
           />
         </RealtimeProvider>
         <DialogFooter>

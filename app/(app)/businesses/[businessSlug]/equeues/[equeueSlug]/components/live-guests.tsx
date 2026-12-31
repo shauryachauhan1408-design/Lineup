@@ -5,6 +5,7 @@ import { useLiveQuery } from "@neon/realtime-react";
 import { CheckIcon, UserIcon } from "@phosphor-icons/react";
 import { useTransition } from "react";
 import { toast } from "sonner";
+import { AppPagination } from "@/app/(app)/components/app-pagination";
 import {
   Attachment,
   AttachmentAction,
@@ -22,10 +23,12 @@ export function LiveGuests({
   sealedQuery,
   equeueId,
   isOwner,
+  page,
 }: {
   sealedQuery: SealedLiveQuery<GuestRow>;
   equeueId: string;
   isOwner: boolean;
+  page: number;
 }) {
   const [_pending, startTransition] = useTransition();
   const handleRemove = (equeueId: string, visiterId: string) => {
@@ -43,7 +46,7 @@ export function LiveGuests({
         method: "POST",
         cache: "no-store",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ equeueId }),
+        body: JSON.stringify({ equeueId, page }),
       });
       return res.json();
     },
@@ -88,6 +91,7 @@ export function LiveGuests({
           </Attachment>
         ))
       )}
+      <AppPagination />
     </div>
   );
 }

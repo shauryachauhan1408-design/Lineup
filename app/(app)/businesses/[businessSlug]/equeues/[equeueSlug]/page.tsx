@@ -28,23 +28,27 @@ export async function generateMetadata({
 
 export default async function EqueuePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ businessSlug: string; equeueSlug: string }>;
+  searchParams: Promise<{ page: number }>;
 }) {
   const { businessSlug, equeueSlug } = await params;
+  const { page = 1 } = await searchParams;
   const business = await getBusiness(businessSlug);
   const { data: session } = await getAuthServer().getSession();
   const equeue = await getEqueue(equeueSlug);
   if (!business || !equeue) {
     notFound();
   }
-  const sealedQuery = await sealGuests(equeue.id);
+  const sealedQuery = await sealGuests(equeue.id, page);
   return (
     <Equeue
       isOwner={session?.user.id === business.ownerId}
       business={business}
       equeue={equeue}
       sealedQuery={sealedQuery}
+      page={page}
     />
   );
 }

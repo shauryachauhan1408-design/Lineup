@@ -5,7 +5,7 @@ import { getRealtimeDb } from "@/db/realtime";
 import { guests } from "@/db/schema/app";
 import { getRealtime } from ".";
 
-function guestsQuery(equeueId: string) {
+function guestsQuery(equeueId: string, page: number) {
   return getRealtimeDb()
     .select({
       id: guests.id,
@@ -15,9 +15,11 @@ function guestsQuery(equeueId: string) {
     })
     .from(guests)
     .where(eq(guests.equeueId, equeueId))
-    .orderBy(asc(guests.id));
+    .orderBy(asc(guests.id))
+    .limit(5)
+    .offset((page - 1) * 5);
 }
 
 export type GuestRow = Awaited<ReturnType<typeof guestsQuery>>[number];
-export const sealGuests = (equeueId: string) =>
-  getRealtime().query(guestsQuery(equeueId)).seal();
+export const sealGuests = (equeueId: string, page: number) =>
+  getRealtime().query(guestsQuery(equeueId, page)).seal();
