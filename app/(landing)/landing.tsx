@@ -3,6 +3,7 @@
 import { ArrowRightIcon, BroadcastIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
+import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
 
 export default function Landing() {
@@ -14,7 +15,7 @@ export default function Landing() {
             <Link href="/" className="flex items-center gap-2">
               <Image
                 src="/logo.svg"
-                className="max-h-8 dark:invert"
+                className="max-h-8"
                 alt="Linup"
                 width={32}
                 height={32}
@@ -25,6 +26,7 @@ export default function Landing() {
             </Link>
           </div>
           <div className="flex gap-2">
+            <ModeToggle />
             <Button
               variant="outline"
               size="sm"
