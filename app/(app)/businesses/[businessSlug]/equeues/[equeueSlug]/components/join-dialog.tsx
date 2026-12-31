@@ -1,7 +1,8 @@
 "use client";
 
 import { PlusIcon } from "@phosphor-icons/react";
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -19,9 +20,21 @@ import { Spinner } from "@/components/ui/spinner";
 import { joinQueue } from "../actions";
 
 export function JoinDialog({ equeueId }: { equeueId: string }) {
-  const [state, formAction, pending] = useActionState(joinQueue, null);
+  const [open, setOpen] = useState(false);
+  const [state, formAction, pending] = useActionState(joinQueue, {
+    success: false,
+  });
+
+  useEffect(() => {
+    if (state.success) {
+      setOpen(false);
+      toast.success(
+        "You joined the queue. Watch your progress by clicking Live Button",
+      );
+    }
+  }, [state.success]);
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
           <Button variant="secondary">

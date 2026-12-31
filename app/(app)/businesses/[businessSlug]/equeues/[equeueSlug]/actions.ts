@@ -19,7 +19,7 @@ export const getEqueue = async (slug: string) => {
 };
 
 export const joinQueue = async (
-  _prevState: { error: string } | null,
+  _prevState: { success: boolean; error?: string },
   formData: FormData,
 ) => {
   try {
@@ -38,7 +38,7 @@ export const joinQueue = async (
       where: { visiterId, equeueId },
     });
     if (guest) {
-      return { error: "You're already in a queue" };
+      return { success: false, error: "You're already in a queue" };
     }
     await client.guests.create({
       data: {
@@ -48,10 +48,10 @@ export const joinQueue = async (
       },
     });
     cookieStore.set("visiter_id", visiterId);
-    return null;
+    return { success: true };
   } catch (error) {
     console.error("Error at joinQueue", error);
-    return null;
+    return { success: false };
   }
 };
 
