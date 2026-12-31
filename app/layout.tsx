@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 const figtree = localFont({
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               enableSystem
               disableTransitionOnChange
             >
-              {children}
+              <TooltipProvider>{children}</TooltipProvider>
             </ThemeProvider>
           </NuqsAdapter>
         </main>
