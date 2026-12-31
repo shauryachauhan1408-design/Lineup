@@ -4,6 +4,7 @@ import type { SealedLiveQuery } from "@neon/realtime/client";
 import { PencilIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { GoBack } from "@/app/(app)/components/go-back";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import type { Business, Equeue as EqueueType } from "@/db/types";
 import { env } from "@/env";
 import type { GuestRow } from "@/lib/realtime/guests";
 import { JoinDialog } from "./join-dialog";
+import { ShareDialog } from "./share";
 import { WatchDialog } from "./watch-dialog";
 
 export function Equeue({
@@ -28,6 +30,12 @@ export function Equeue({
   page: number;
 }) {
   const router = useRouter();
+  const [shareUrl, setShareUrl] = useState("");
+  useEffect(() => {
+    setShareUrl(
+      `${window.location.origin}/businesses/${business.slug}/equeues/${equeue.slug}`,
+    );
+  });
   return (
     <section className="py-32">
       <div className="container mx-auto">
@@ -39,6 +47,7 @@ export function Equeue({
                 {equeue.name}
               </h2>
               <ButtonGroup>
+                <ShareDialog shareUrl={shareUrl} />
                 <WatchDialog
                   sealedQuery={sealedQuery}
                   equeueId={equeue.id}
