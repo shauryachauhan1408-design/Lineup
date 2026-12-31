@@ -1,17 +1,20 @@
 "use client";
 
-import { PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon, SignOutIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTransition } from "react";
 import { AppPagination } from "@/app/(app)/components/app-pagination";
 import { EmptyState } from "@/app/(app)/components/empty-state";
 import { GoBack } from "@/app/(app)/components/go-back";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
 import type { Business, Equeue } from "@/db/types";
 import { env } from "@/env";
+import { getAuthClient } from "@/lib/auth/client";
 
 export function Equeues({
   business,
@@ -23,6 +26,13 @@ export function Equeues({
   isOwner: boolean;
 }) {
   const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  const handleSignout = () => {
+    startTransition(async () => {
+      await getAuthClient().signOut();
+      router.refresh();
+    });
+  };
   return (
     <section className="py-32">
       <div className="container mx-auto">
@@ -34,13 +44,28 @@ export function Equeues({
                 {business.name}
               </h2>
               {isOwner && (
-                <Button
-                  onClick={() =>
-                    router.push(`/businesses/${business.slug}/equeues/new`)
-                  }
-                >
-                  <PlusIcon /> Create
-                </Button>
+                <div className="flex justify-center items-center">
+                  <Button variant="secondary" onClick={handleSignout}>
+                    {pending ? (
+                      <>
+                        <Spinner />
+                        Signing Out
+                      </>
+                    ) : (
+                      <>
+                        <SignOutIcon />
+                        Signout
+                      </>
+                    )}
+                  </Button>
+                  <Button
+                    onClick={() =>
+                      router.push(`/businesses/${business.slug}/equeues/new`)
+                    }
+                  >
+                    <PlusIcon /> Create
+                  </Button>
+                </div>
               )}
             </div>
             <span className="font-medium text-foreground">

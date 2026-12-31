@@ -13,6 +13,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from "@/components/ui/attachment";
+import { Avatar, AvatarBadge, AvatarFallback } from "@/components/ui/avatar";
 import { Spinner } from "@/components/ui/spinner";
 import type { GuestRow } from "@/lib/realtime/guests";
 import { removeFromQueue } from "../actions";
@@ -63,7 +64,12 @@ export function LiveGuests({
         guests.map((guest) => (
           <Attachment className="w-full" key={guest.id}>
             <AttachmentMedia>
-              <UserIcon />
+              <Avatar>
+                <AvatarFallback>
+                  <UserIcon />
+                </AvatarFallback>
+                <AvatarBadge className="w-2 h-2 bg-red-500 animate-pulse" />
+              </Avatar>
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>{guest.name}</AttachmentTitle>

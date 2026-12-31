@@ -5,7 +5,6 @@ import {
   type SealedLiveQuery,
 } from "@neon/realtime/client";
 import { RealtimeProvider } from "@neon/realtime-react";
-import { EyeIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,8 +40,8 @@ export function WatchDialog({
       <DialogTrigger
         render={
           <Button variant="secondary">
-            <EyeIcon />
-            Watch
+            <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+            Live
           </Button>
         }
       />

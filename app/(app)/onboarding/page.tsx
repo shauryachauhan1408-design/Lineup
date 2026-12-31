@@ -11,9 +11,12 @@ export const metadata: Metadata = {
 
 export default async function OnboardingPage() {
   const { data: session } = await getAuthServer().getSession();
+  if (!session?.user) {
+    redirect("/sign-in");
+  }
   const client = getDb();
   const business = await client.businesses.findFirst({
-    where: { ownerId: session?.user.id },
+    where: { ownerId: session.user.id },
   });
   if (business) {
     redirect(`/businesses/${business.slug}/equeues`);
