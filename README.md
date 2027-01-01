@@ -1,13 +1,13 @@
 # Readme
 ## Description
-Linup is a web app for small and medium businesses to manage people queues for every service they offer e.g. Barbar shops (hair styling, beard, etc). Onboard your business and  create digital e-queues, that your customers can join and track their positions in real-time.
+LinUp is a web app for small and medium businesses to manage people queues for every service they offer e.g. Barbar shops (hair styling, beard, etc). Onboard your business and  create digital e-queues, that your customers can join and track their positions in real-time.
 
 ## For reviewers
+Use test credentials (email: kaxafqspbscbbdifci@onldm.net, password: 2N@7evunYU!TXyr)
+
 You can explore the entire platform without using any credentials.
 
 You’ll need to authenticate once you decide to onboard a business and manage it.
-
-The sign in page works as both signin and signup. You do not need a password for signup (or signin). Just an OTP sent to the email you provide.
 
 There are 2 businesses already registered for you to test. You just need to click the explore button on the landing page. (Please note exploring is completely public, no need to sign in or sign up.
 
