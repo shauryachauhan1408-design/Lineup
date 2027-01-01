@@ -4,11 +4,11 @@ import { getAuthServer } from "@/lib/auth/server";
 import { Signin } from "./signin";
 
 export const metadata: Metadata = {
-  title: "Lineup | Log in or sign up",
+  title: "Lineup | Sign In",
   description: "Managing e-queues for your guests is easy with Lineup",
 };
 
-export default async function LoginOrSignupPage() {
+export default async function SigninPage() {
   const { data: session } = await getAuthServer().getSession();
   if (session?.user) {
     redirect("/onboarding");

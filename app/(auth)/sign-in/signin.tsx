@@ -25,6 +25,7 @@ import { getAuthClient } from "@/lib/auth/client";
 
 export function Signin({ className, ...props }: React.ComponentProps<"div">) {
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isPending, setIsPending] = useState(false);
   const router = useRouter();
   const handleContinue = async () => {
@@ -33,16 +34,11 @@ export function Signin({ className, ...props }: React.ComponentProps<"div">) {
     }
     try {
       setIsPending(true);
-      const { data, error } =
-        await getAuthClient().emailOtp.sendVerificationOtp({
-          email: email.trim(),
-          type: "sign-in",
-        });
-      if (!data?.success) {
-        toast.error(error?.statusText);
-        return;
-      }
-      router.push(`/verify-otp?email=${email.trim()}`);
+      await getAuthClient().signIn.email({
+        email: email.trim(),
+        password: password.trim(),
+      });
+      router.push("/onboarding");
     } catch (error) {
       if (error instanceof AuthApiError) {
         toast.error(error.message);
@@ -85,6 +81,16 @@ export function Signin({ className, ...props }: React.ComponentProps<"div">) {
           />
         </Field>
         <Field>
+          <FieldLabel htmlFor="password">Email</FieldLabel>
+          <Input
+            id="password"
+            type="password"
+            placeholder="********"
+            required
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </Field>
+        <Field>
           <Button onClick={handleContinue} disabled={isPending}>
             {isPending ? (
               <>
@@ -122,8 +128,7 @@ export function Signin({ className, ...props }: React.ComponentProps<"div">) {
         </Field>
       </FieldGroup>
       <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="/">Terms of Service</a>{" "}
-        and <a href="/">Privacy Policy</a>.
+        Don't have an account? <a href="/sign-up">Signup</a>.
       </FieldDescription>
     </div>
   );
