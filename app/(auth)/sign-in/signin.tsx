@@ -56,16 +56,16 @@ export function Signin({ className, ...props }: React.ComponentProps<"div">) {
           <a href="/" className="flex flex-col items-center gap-2 font-medium">
             <div className="flex size-8 items-center justify-center rounded-md">
               <Image
-                alt="Linup logo"
+                alt="LinUp logo"
                 src="/logo.svg"
                 width={32}
                 height={32}
                 className="size-8"
               />
             </div>
-            <span className="sr-only">Linup.</span>
+            <span className="sr-only">LinUp</span>
           </a>
-          <h1 className="text-xl font-bold">Welcome to Linup.</h1>
+          <h1 className="text-xl font-bold">Welcome to LinUp</h1>
           <FieldDescription>
             Managing e-queues for your guests is easy with Lineup
           </FieldDescription>

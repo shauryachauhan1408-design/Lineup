@@ -72,14 +72,14 @@ export function VerifyOtp({ email }: { email: string }) {
           <a href="/" className="flex flex-col items-center gap-2 font-medium">
             <div className="flex size-8 items-center justify-center rounded-md">
               <Image
-                alt="Linup logo"
+                alt="LinUp logo"
                 src="/logo.svg"
                 width={32}
                 height={32}
                 className="size-8"
               />
             </div>
-            <span className="sr-only">Linup.</span>
+            <span className="sr-only">LinUp</span>
           </a>
           <h1 className="text-xl font-bold">Confirm it’s you</h1>
           <FieldDescription>We sent a code to {email}.</FieldDescription>

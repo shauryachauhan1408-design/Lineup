@@ -56,7 +56,7 @@ export function ShareDialog({ shareUrl }: { shareUrl: string }) {
           </Button>
           <Button
             onClick={() => {
-              qrRef.current?.download("png", "Linup");
+              qrRef.current?.download("png", "LinUp");
               toast.success("Download Success");
             }}
           >
